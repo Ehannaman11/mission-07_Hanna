@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Movie Collection</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    nav a {
+      margin-right: 15px;
+      text-decoration: none;
+      color: blue;
+    }
+    nav {
+      margin-bottom: 20px;
+    }
+    h1 {
+      color: #333;
+    }
+    table {
+      border-collapse: collapse;
+      width: 80%;
+      margin-top: 15px;
+    }
+    th, td {
+      border: 1px solid #999;
+      padding: 6px 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #ddd;
+    }
+    label {
+      display: inline-block;
+      width: 60px;
+    }
+    input, select {
+      margin-bottom: 8px;
+    }
+    button {
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">Get to Know Joel</a>
+    <a href="collection.html">Movie Collection</a>
+  </nav>
+
+  <h1>Movie Collection</h1>
+
+  <p>
+    <label>Title:</label> <input type="text" id="newTitle" /><br>
+    <label>Year:</label> <input type="number" id="newYear" /><br>
+    <label>Genre:</label>
+    <select id="newGenre">
+      <option>Action</option>
+      <option>Comedy</option>
+      <option>Drama</option>
+      <option>Family</option>
+      <option>Musical</option>
+      <option>Romance</option>
+      <option>Sci-Fi</option>
+      <option>Thriller</option>
+    </select><br>
+    <label>Format:</label>
+    <select id="newFormat">
+      <option>Blu-ray</option>
+      <option>DVD</option>
+      <option>Digital</option>
+      <option>4K UHD</option>
+    </select><br>
+    <label>Rating:</label>
+    <select id="newRating">
+      <option>1</option>
+      <option>2</option>
+      <option>3</option>
+      <option>4</option>
+      <option selected>5</option>
+    </select>/5<br>
+    <button onclick="addMovie()">Add Movie</button>
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Title</th>
+        <th>Year</th>
+        <th>Genre</th>
+        <th>Format</th>
+        <th>Rating</th>
+        <th>Delete</th>
+      </tr>
+    </thead>
+    <tbody id="movieTableBody"></tbody>
+  </table>
+
+  <script>
+    let movies = [
+      { title: "The Princess Bride", year: 1987, genre: "Comedy", format: "Blu-ray", rating: 5 },
+      { title: "Pride & Prejudice", year: 2005, genre: "Romance", format: "DVD", rating: 4 },
+      { title: "Inception", year: 2010, genre: "Sci-Fi", format: "Blu-ray", rating: 5 },
+    ];
+
+    function renderTable() {
+      const tbody = document.getElementById("movieTableBody");
+      tbody.innerHTML = movies.map((m, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${m.title}</td>
+          <td>${m.year}</td>
+          <td>${m.genre}</td>
+          <td>${m.format}</td>
+          <td>${m.rating}/5</td>
+          <td><button onclick="deleteMovie(${i})">Delete</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function addMovie() {
+      const title = document.getElementById("newTitle").value.trim();
+      if (!title) { alert("Please enter a title."); return; }
+      movies.push({
+        title,
+        year: parseInt(document.getElementById("newYear").value) || new Date().getFullYear(),
+        genre: document.getElementById("newGenre").value,
+        format: document.getElementById("newFormat").value,
+        rating: parseInt(document.getElementById("newRating").value),
+      });
+      document.getElementById("newTitle").value = "";
+      renderTable();
+    }
+
+    function deleteMovie(index) {
+      movies.splice(index, 1);
+      renderTable();
+    }
+
+    renderTable();
+  </script>
+
+</body>
+</html>

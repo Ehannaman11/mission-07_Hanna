@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hilton Film Collection - Preview</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    nav a {
+      margin-right: 15px;
+      text-decoration: none;
+      color: blue;
+    }
+    nav {
+      margin-bottom: 20px;
+    }
+    h1 {
+      color: #333;
+    }
+    img {
+      display: block;
+      margin-top: 15px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 80%;
+      margin-top: 15px;
+    }
+    th, td {
+      border: 1px solid #999;
+      padding: 6px 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #ddd;
+    }
+    label {
+      display: inline-block;
+      width: 60px;
+    }
+    input, select {
+      margin-bottom: 8px;
+    }
+    button {
+      margin-top: 5px;
+    }
+    .page { display: none; }
+    .page.active { display: block; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" onclick="showPage('home')">Home</a>
+    <a href="#" onclick="showPage('about')">Get to Know Joel</a>
+    <a href="#" onclick="showPage('collection')">Movie Collection</a>
+  </nav>
+
+  <!-- HOME -->
+  <div id="page-home" class="page active">
+    <h1>The Joel Hilton Film Collection</h1>
+    <p>Welcome to Joel Hilton's personal movie collection website.</p>
+    <img
+      src="https://byu.box.com/shared/static/8sjz2qei13h4nnlw0e6gc10ot35octkf"
+      alt="Joel Hilton"
+      width="250"
+    />
+  </div>
+
+  <!-- ABOUT -->
+  <div id="page-about" class="page">
+    <h1>Get to Know Joel</h1>
+    <p>Joel Hilton minored in Film Studies at BYU and reviews movies for ClearPlay.</p>
+    <p>He also performs improv comedy at Quick Wits Comedy:</p>
+    <a href="https://www.qwcomedy.com/" target="_blank">https://www.qwcomedy.com/</a>
+    <p>He co-hosts the Baconsale podcast about film and pop culture:</p>
+    <a href="https://baconsale.com/" target="_blank">https://baconsale.com/</a>
+    <a href="https://baconsale.com/" target="_blank">
+      <img
+        src="https://byu.box.com/shared/static/ie6ibeddqm0f6oudp7bc5dyt87zxi2u4"
+        alt="Baconsale Podcast"
+        width="250"
+      />
+    </a>
+  </div>
+
+  <!-- COLLECTION -->
+  <div id="page-collection" class="page">
+    <h1>Movie Collection</h1>
+    <p>
+      <label>Title:</label> <input type="text" id="newTitle" /><br>
+      <label>Year:</label> <input type="number" id="newYear" /><br>
+      <label>Genre:</label>
+      <select id="newGenre">
+        <option>Action</option><option>Comedy</option><option>Drama</option>
+        <option>Family</option><option>Musical</option><option>Romance</option>
+        <option>Sci-Fi</option><option>Thriller</option>
+      </select><br>
+      <label>Format:</label>
+      <select id="newFormat">
+        <option>Blu-ray</option><option>DVD</option><option>Digital</option><option>4K UHD</option>
+      </select><br>
+      <label>Rating:</label>
+      <select id="newRating">
+        <option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option>
+      </select>/5<br>
+      <button onclick="addMovie()">Add Movie</button>
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>Title</th><th>Year</th><th>Genre</th><th>Format</th><th>Rating</th><th>Delete</th>
+        </tr>
+      </thead>
+      <tbody id="movieTableBody"></tbody>
+    </table>
+  </div>
+
+  <script>
+    let movies = [
+      { title: "The Princess Bride", year: 1987, genre: "Comedy", format: "Blu-ray", rating: 5 },
+      { title: "Pride & Prejudice", year: 2005, genre: "Romance", format: "DVD", rating: 4 },
+      { title: "Inception", year: 2010, genre: "Sci-Fi", format: "Blu-ray", rating: 5 },
+    ];
+
+    function renderTable() {
+      const tbody = document.getElementById("movieTableBody");
+      tbody.innerHTML = movies.map((m, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${m.title}</td>
+          <td>${m.year}</td>
+          <td>${m.genre}</td>
+          <td>${m.format}</td>
+          <td>${m.rating}/5</td>
+          <td><button onclick="deleteMovie(${i})">Delete</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function addMovie() {
+      const title = document.getElementById("newTitle").value.trim();
+      if (!title) { alert("Please enter a title."); return; }
+      movies.push({
+        title,
+        year: parseInt(document.getElementById("newYear").value) || new Date().getFullYear(),
+        genre: document.getElementById("newGenre").value,
+        format: document.getElementById("newFormat").value,
+        rating: parseInt(document.getElementById("newRating").value),
+      });
+      document.getElementById("newTitle").value = "";
+      renderTable();
+    }
+
+    function deleteMovie(index) {
+      movies.splice(index, 1);
+      renderTable();
+    }
+
+    function showPage(page) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + page).classList.add('active');
+      if (page === 'collection') renderTable();
+    }
+
+    renderTable();
+  </script>
+
+</body>
+</html>
